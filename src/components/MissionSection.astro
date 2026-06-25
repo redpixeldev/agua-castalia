@@ -1,11 +1,13 @@
 ---
+import Icon from './Icon.astro';
+
 const VALUES = [
-	{ label: 'Pureza', icon: 'ri-drop-line' },
-	{ label: 'Confianza', icon: 'ri-shake-hands-line' },
-	{ label: 'Servicio', icon: 'ri-tools-line' },
-	{ label: 'Compromiso', icon: 'ri-heart-line' },
-	{ label: 'Cercanía', icon: 'ri-group-line' },
-	{ label: 'Innovación', icon: 'ri-lightbulb-line' },
+	{ label: 'Pureza', hero: 'droplets' },
+	{ label: 'Confianza', ri: 'ri-shake-hands-line' },
+	{ label: 'Servicio', hero: 'wrench-screwdriver' },
+	{ label: 'Compromiso', hero: 'heart' },
+	{ label: 'Cercanía', hero: 'user-group' },
+	{ label: 'Innovación', hero: 'light-bulb' },
 ];
 ---
 
@@ -23,9 +25,10 @@ const VALUES = [
 		<div class='mb-14 grid gap-8 md:grid-cols-2'>
 			<div class='rounded-2xl border border-teal-100 bg-white p-8'>
 				<div class='mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500 text-white'>
-					<i
-						class='ri-drop-line text-xl'
-						aria-hidden='true'></i>
+					<Icon
+						name='droplets'
+						class='size-5'
+					/>
 				</div>
 				<h3 class='mb-3 text-xl font-bold text-teal-900'>Misión</h3>
 				<p class='leading-relaxed text-teal-700/70'>
@@ -37,9 +40,10 @@ const VALUES = [
 			</div>
 			<div class='rounded-2xl border border-teal-100 bg-white p-8'>
 				<div class='mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-400 text-white'>
-					<i
-						class='ri-lightbulb-line text-xl'
-						aria-hidden='true'></i>
+					<Icon
+						name='light-bulb'
+						class='size-5'
+					/>
 				</div>
 				<h3 class='mb-3 text-xl font-bold text-teal-900'>Visión</h3>
 				<p class='leading-relaxed text-teal-700/70'>
@@ -58,10 +62,17 @@ const VALUES = [
 				{
 					VALUES.map((value) => (
 						<li class='flex cursor-default items-center gap-2 rounded-full border border-teal-100 bg-white px-5 py-2.5 text-sm font-medium text-teal-700 transition-colors duration-300 hover:border-teal-500 hover:bg-teal-500 hover:text-white'>
-							<i
-								class={`${value.icon} text-base`}
-								aria-hidden='true'
-							/>
+							{value.hero ? (
+								<Icon
+									name={value.hero}
+									class='size-4'
+								/>
+							) : (
+								<i
+									class={`${value.ri} text-base`}
+									aria-hidden='true'
+								/>
+							)}
 							{value.label}
 						</li>
 					))

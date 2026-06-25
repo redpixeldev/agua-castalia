@@ -1,10 +1,11 @@
 ---
 import WaveDivider from './WaveDivider.astro';
+import Icon from './Icon.astro';
 
 const TRUST_BADGES = [
-	{ icon: 'ri-drop-line', label: 'Agua purificada' },
-	{ icon: 'ri-truck-line', label: 'Delivery disponible' },
-	{ icon: 'ri-car-line', label: 'Auto Agua' },
+	{ hero: 'droplets', label: 'Agua purificada' },
+	{ hero: 'truck', label: 'Delivery disponible' },
+	{ ri: 'ri-car-line', label: 'Auto Agua' },
 ];
 ---
 
@@ -19,9 +20,10 @@ const TRUST_BADGES = [
 					<p
 						class='mb-6 inline-flex items-center gap-2 rounded-full bg-blue-200/60 px-4 py-1.5 text-sm font-medium text-teal-700'
 					>
-						<i
-							class='ri-drop-line text-base'
-							aria-hidden='true'></i>
+						<Icon
+							name='droplets'
+							class='size-4'
+						/>
 						San Cristóbal, República Dominicana
 					</p>
 					<h1
@@ -39,9 +41,10 @@ const TRUST_BADGES = [
 							href='tel:8095286161'
 							class='inline-flex items-center gap-2 rounded-full bg-orange-400 px-7 py-3.5 font-semibold text-white transition-all hover:bg-orange-500 hover:shadow-lg hover:shadow-orange-400/25'
 						>
-							<i
-								class='ri-phone-line text-lg'
-								aria-hidden='true'></i>
+							<Icon
+								name='phone'
+								class='size-5'
+							/>
 							Llamar ahora
 						</a>
 						<a
@@ -55,10 +58,17 @@ const TRUST_BADGES = [
 						{
 							TRUST_BADGES.map((badge) => (
 								<li class='flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-5 py-2.5 text-sm font-medium text-teal-700 backdrop-blur-sm'>
-									<i
-										class={`${badge.icon} text-base text-teal-500`}
-										aria-hidden='true'
-									/>
+									{badge.hero ? (
+										<Icon
+											name={badge.hero}
+											class='size-4 text-teal-500'
+										/>
+									) : (
+										<i
+											class={`${badge.ri} text-base text-teal-500`}
+											aria-hidden='true'
+										/>
+									)}
 									{badge.label}
 								</li>
 							))

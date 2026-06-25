@@ -1,17 +1,19 @@
 ---
+import Icon from './Icon.astro';
+
 const TRUST_CARDS = [
 	{
-		icon: 'ri-sparkling-2-line',
+		hero: 'sparkles',
 		title: 'Calidad',
 		text: 'Agua purificada para consumo diario, ideal para familias, oficinas y negocios.',
 	},
 	{
-		icon: 'ri-shield-check-line',
+		hero: 'shield-check',
 		title: 'Servicio',
 		text: 'Entrega responsable y atención cercana para que siempre tengas agua cuando la necesitas.',
 	},
 	{
-		icon: 'ri-hand-heart-line',
+		ri: 'ri-hand-heart-line',
 		title: 'Confianza',
 		text: 'Una marca local comprometida con servir a San Cristóbal con constancia y cercanía.',
 	},
@@ -70,10 +72,17 @@ const TRUST_CARDS = [
 				TRUST_CARDS.map((card) => (
 					<li class='group rounded-2xl border border-teal-100 bg-white p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/5'>
 						<div class='mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-500 transition-colors duration-300 group-hover:bg-teal-500 group-hover:text-white'>
-							<i
-								class={`${card.icon} text-2xl`}
-								aria-hidden='true'
-							/>
+							{card.hero ? (
+								<Icon
+									name={card.hero}
+									class='size-7'
+								/>
+							) : (
+								<i
+									class={`${card.ri} text-2xl`}
+									aria-hidden='true'
+								/>
+							)}
 						</div>
 						<h3 class='mb-3 text-xl font-bold text-teal-900'>{card.title}</h3>
 						<p class='leading-relaxed text-teal-700/70'>{card.text}</p>

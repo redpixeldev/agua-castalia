@@ -1,8 +1,10 @@
 ---
+import Icon from './Icon.astro';
+
 const SERVICES = [
 	{
 		id: 'botellones',
-		icon: 'ri-drop-line',
+		hero: 'droplets',
 		title: 'Botellones de agua',
 		text: 'Llena o solicita tus botellones con un servicio práctico, rápido y confiable.',
 		image: '/img/botellones-3.png',
@@ -10,7 +12,7 @@ const SERVICES = [
 	},
 	{
 		id: 'delivery',
-		icon: 'ri-truck-line',
+		hero: 'truck',
 		title: 'Delivery',
 		text: 'Recibe tus botellones directamente en tu hogar, oficina o negocio.',
 		image: '/img/delivery-2.png',
@@ -18,7 +20,7 @@ const SERVICES = [
 	},
 	{
 		id: 'auto-agua',
-		icon: 'ri-car-line',
+		ri: 'ri-car-line',
 		title: 'Auto Agua',
 		text: 'Llena tus botellones de forma cómoda y rápida sin complicarte.',
 		image: '/img/autoagua-2.png',
@@ -26,7 +28,7 @@ const SERVICES = [
 	},
 	{
 		id: 'botellas',
-		icon: 'ri-cup-line',
+		hero: 'glass-water',
 		title: 'Botellas',
 		text: 'Perfectas para reuniones, eventos, instituciones, oficinas y consumo diario.',
 		image: '/img/botellas-2.png',
@@ -60,10 +62,17 @@ const SERVICES = [
 							<div class='p-6 sm:p-8'>
 								<div class='flex items-start gap-4'>
 									<span class='flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-500 transition-colors duration-300 group-hover:bg-orange-400 group-hover:text-white'>
-										<i
-											class={`${service.icon} text-2xl`}
-											aria-hidden='true'
-										/>
+										{service.hero ? (
+											<Icon
+												name={service.hero}
+												class='size-6'
+											/>
+										) : (
+											<i
+												class={`${service.ri} text-2xl`}
+												aria-hidden='true'
+											/>
+										)}
 									</span>
 									<div>
 										<h3 class='mb-1 text-lg font-bold text-teal-900'>
