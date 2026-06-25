@@ -23,7 +23,7 @@ const TRUST_CARDS = [
 	class='relative bg-white py-20 sm:py-24'
 >
 	<div
-		class='pointer-events-none absolute inset-0 text-teal-900 opacity-[0.02]'
+		class='pointer-events-none absolute inset-0 opacity-[0.02]'
 		aria-hidden='true'
 	>
 		<svg
@@ -52,13 +52,13 @@ const TRUST_CARDS = [
 	</div>
 	<div class='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
 		<div class='mx-auto mb-14 max-w-2xl text-center'>
-			<p class='mb-3 text-sm font-semibold uppercase tracking-wider text-orange-600'>
+			<p class='mb-3 text-sm font-semibold uppercase tracking-wider text-orange-400'>
 				Nuestra garantía
 			</p>
 			<h2 class='mb-5 text-3xl font-bold leading-tight text-teal-900 sm:text-4xl'>
 				Pureza que se nota en cada gota
 			</h2>
-			<p class='text-lg leading-relaxed text-teal-700'>
+			<p class='text-lg leading-relaxed text-teal-700/70'>
 				El agua es parte esencial de tu salud, tu rutina y tu tranquilidad. Por
 				eso en Agua Castalia cuidamos cada detalle para ofrecerte agua fresca,
 				limpia y confiable todos los días.
@@ -69,14 +69,14 @@ const TRUST_CARDS = [
 			{
 				TRUST_CARDS.map((card) => (
 					<li class='group rounded-2xl border border-teal-100 bg-white p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-900/5'>
-						<div class='mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 transition-colors duration-300 group-hover:bg-teal-700 group-hover:text-white'>
+						<div class='mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-500 transition-colors duration-300 group-hover:bg-teal-500 group-hover:text-white'>
 							<i
 								class={`${card.icon} text-2xl`}
 								aria-hidden='true'
 							/>
 						</div>
 						<h3 class='mb-3 text-xl font-bold text-teal-900'>{card.title}</h3>
-						<p class='leading-relaxed text-teal-700'>{card.text}</p>
+						<p class='leading-relaxed text-teal-700/70'>{card.text}</p>
 					</li>
 				))
 			}

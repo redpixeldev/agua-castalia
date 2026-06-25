@@ -26,7 +26,7 @@ const CONTACT_CARDS = [
 
 <section
 	id='contacto'
-	class='relative overflow-hidden bg-[linear-gradient(135deg,_var(--color-teal-700)_0%,_var(--color-teal-900)_100%)] py-20 text-white'
+	class='relative overflow-hidden bg-[linear-gradient(135deg,_oklch(0.68_0.07_192)_0%,_oklch(0.58_0.08_200)_100%)] py-20 text-white'
 >
 	<svg
 		aria-hidden='true'
@@ -64,7 +64,7 @@ const CONTACT_CARDS = [
 							rel={card.newTab ? 'noopener noreferrer' : undefined}
 							class='group block rounded-2xl border border-white/10 bg-teal-200 p-6 text-center transition-colors duration-300 hover:bg-white'
 						>
-							<span class='mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-600 text-white'>
+							<span class='mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-400 text-white'>
 								<i
 									class={`${card.icon} text-2xl`}
 									aria-hidden='true'
@@ -76,7 +76,7 @@ const CONTACT_CARDS = [
 									<span class='sr-only'> (abre en una nueva pestaña)</span>
 								)}
 							</span>
-							<span class='block text-lg text-teal-900'>{card.value}</span>
+							<span class='block text-lg text-teal-800'>{card.value}</span>
 						</a>
 					</li>
 				))

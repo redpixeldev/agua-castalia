@@ -38,7 +38,7 @@ const NAV_LINKS = [
 					NAV_LINKS.map((link) => (
 						<a
 							href={link.href}
-							class='rounded-lg px-3 py-2 text-sm font-medium text-teal-800 transition-colors hover:text-teal-600'
+							class='rounded-lg px-3 py-2 text-sm font-medium text-teal-800 transition-colors hover:text-teal-500'
 						>
 							{link.label}
 						</a>
@@ -49,7 +49,7 @@ const NAV_LINKS = [
 			<div class='flex items-center gap-3'>
 				<a
 					href='tel:8095286161'
-					class='hidden items-center gap-2 rounded-full bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-600/20 transition-colors hover:bg-orange-700 sm:inline-flex'
+					class='hidden items-center gap-2 rounded-full bg-orange-400 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-orange-400/20 transition-colors hover:bg-orange-500 sm:inline-flex'
 				>
 					<i
 						class='ri-drop-line text-base'
@@ -58,7 +58,7 @@ const NAV_LINKS = [
 				</a>
 				<button
 					type='button'
-					class='rounded-lg p-2 text-teal-800 transition-colors hover:bg-teal-50 md:hidden'
+					class='rounded-lg p-2 text-teal-700 transition-colors hover:bg-teal-50 md:hidden'
 					@click='open = !open'
 					:aria-expanded="open ? 'true' : 'false'"
 					aria-controls='mobile-menu'
@@ -102,7 +102,7 @@ const NAV_LINKS = [
 			}
 			<a
 				href='tel:8095286161'
-				class='mt-2 flex items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-700'
+				class='mt-2 flex items-center justify-center gap-2 rounded-full bg-orange-400 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-500'
 			>
 				<i
 					class='ri-phone-line text-base'
