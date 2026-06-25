@@ -1,0 +1,58 @@
+---
+const BENEFITS = [
+	{
+		title: 'Servicio rápido',
+		text: 'Te atendemos sin demoras para que siempre tengas agua disponible cuando la necesitas.',
+		icon: '/img/icon-fast.png',
+	},
+	{
+		title: 'Atención cercana',
+		text: 'Somos parte de tu comunidad y tratamos a cada cliente como un vecino.',
+		icon: '/img/icon-love.png',
+	},
+	{
+		title: 'Opciones cómodas',
+		text: 'Elige entre Auto Agua, delivery o recogida en local, según tu preferencia.',
+		icon: '/img/icon-options.png',
+	},
+	{
+		title: 'Agua para hogares y negocios',
+		text: 'Servimos desde familias hasta oficinas, instituciones y eventos con la misma calidad.',
+		icon: '/img/icon-channels.png',
+	},
+];
+---
+
+<section class='relative bg-white py-20'>
+	<div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+		<div class='mx-auto mb-14 max-w-2xl text-center'>
+			<p class='mb-3 text-sm font-semibold uppercase tracking-wider text-orange-600'>
+				Por qué elegirnos
+			</p>
+			<h2 class='mb-5 text-3xl font-bold leading-tight text-teal-900 sm:text-4xl'>
+				¿Por qué elegir Agua Castalia?
+			</h2>
+		</div>
+
+		<ul class='grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
+			{
+				BENEFITS.map((benefit) => (
+					<li class='group rounded-2xl border border-teal-100 p-8 text-center transition-colors duration-300 hover:bg-teal-50/50'>
+						<div class='mb-5 inline-flex size-20 items-center justify-center rounded-2xl border border-teal-200'>
+							<img
+								src={benefit.icon}
+								alt=''
+								width='80'
+								height='80'
+								loading='lazy'
+								class='rounded-2xl'
+							/>
+						</div>
+						<h3 class='mb-2 text-lg font-bold text-teal-900'>{benefit.title}</h3>
+						<p class='text-sm leading-relaxed text-teal-700'>{benefit.text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

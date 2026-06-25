@@ -1,0 +1,48 @@
+---
+const CLIENTS = [
+	'Clínicas',
+	'Hospitales',
+	'Estancias infantiles',
+	'Colegios',
+	'Escuelas',
+	'Restaurantes',
+	'Cafeterías',
+	'Colmados',
+	'Minimarkets',
+	'Supermercados',
+	'Zonas Francas',
+	'Hogares',
+];
+---
+
+<section class='relative py-20'>
+	<div class='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+		<div class='mx-auto mb-8 max-w-3xl text-center'>
+			<p class='mb-3 text-sm font-semibold uppercase tracking-wider text-orange-600'>
+				Clientes
+			</p>
+			<h2 class='mb-5 text-3xl font-bold leading-tight text-teal-900 sm:text-4xl'>
+				Clientes que confían en Agua Castalia
+			</h2>
+			<p class='text-lg leading-relaxed text-teal-700'>
+				El agua es parte esencial de tu salud, tu rutina y tu tranquilidad. Por
+				eso en Agua Castalia cuidamos cada detalle para ofrecerte agua fresca,
+				limpia y confiable todos los días.
+			</p>
+		</div>
+
+		<ul class='flex flex-wrap justify-center gap-3'>
+			{
+				CLIENTS.map((label) => (
+					<li class='flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50/60 px-5 py-2.5 text-sm font-medium text-teal-800'>
+						<i
+							class='ri-home-line text-base text-teal-600'
+							aria-hidden='true'
+						/>
+						{label}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

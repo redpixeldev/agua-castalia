@@ -1,1 +1,102 @@
-<div class='bg-green-100'>footer</div>
+---
+const QUICK_LINKS = [
+	{ label: 'Inicio', href: '#inicio' },
+	{ label: 'Servicios', href: '#servicios' },
+	{ label: 'Pureza', href: '#pureza' },
+	{ label: 'Nosotros', href: '#nosotros' },
+	{ label: 'Contacto', href: '#contacto' },
+];
+
+const SERVICE_LINKS = [
+	'Botellones de agua',
+	'Delivery',
+	'Auto Agua',
+	'Botellitas',
+];
+---
+
+<footer class='text-teal-800'>
+	<div class='mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8'>
+		<div class='grid gap-10 sm:grid-cols-2 lg:grid-cols-4'>
+			<a
+				href='#inicio'
+				class='flex shrink-0 items-center'
+			>
+				<img
+					src='/img/logo-castalia-with-slogan.png'
+					class='h-22'
+					width='240'
+					height='88'
+					alt='Agua Castalia — inicio'
+				/>
+			</a>
+
+			<nav aria-label='Enlaces del sitio'>
+				<h2 class='mb-4 text-sm font-semibold text-teal-800'>Enlaces</h2>
+				<ul class='space-y-2'>
+					{
+						QUICK_LINKS.map((link) => (
+							<li>
+								<a
+									href={link.href}
+									class='transition-colors duration-300 hover:text-orange-600'
+								>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<nav aria-label='Servicios'>
+				<h2 class='mb-4 text-sm font-semibold text-teal-800'>Servicios</h2>
+				<ul class='space-y-2'>
+					{
+						SERVICE_LINKS.map((label) => (
+							<li class='group'>
+								<a
+									href='#servicios'
+									class='flex items-center gap-2 transition-colors duration-300 group-hover:text-orange-600'
+								>
+									<i
+										class='ri-drop-line text-base text-teal-600 transition-colors duration-300 group-hover:text-orange-600'
+										aria-hidden='true'
+									/>
+									{label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<div>
+				<h2 class='mb-4 text-sm font-semibold text-teal-800'>Contacto</h2>
+				<ul class='space-y-3 text-sm'>
+					<li class='group'>
+						<a
+							href='tel:8095286161'
+							class='flex items-center gap-2 transition-colors duration-300 group-hover:text-orange-600'
+						>
+							<i
+								class='ri-phone-line text-base text-teal-600 transition-colors duration-300 group-hover:text-orange-600'
+								aria-hidden='true'></i>
+							809-528-6161
+						</a>
+					</li>
+					<li class='flex items-start gap-2'>
+						<i
+							class='ri-map-pin-line mt-0.5 shrink-0 text-base text-teal-600'
+							aria-hidden='true'></i>
+						General Cabral esquina Jesús de Galíndez, San Cristóbal
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class='border-t border-teal-100 pt-8 text-center text-sm text-teal-800'>
+			&copy; {new Date().getFullYear()} Agua Castalia. Todos los derechos reservados.
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,86 @@
+---
+const CONTACT_CARDS = [
+	{
+		icon: 'ri-phone-line',
+		label: 'Teléfono',
+		value: '809-528-6161',
+		href: 'tel:8095286161',
+		newTab: false,
+	},
+	{
+		icon: 'ri-whatsapp-line',
+		label: 'Enviar WhatsApp',
+		value: '849-846-6161',
+		href: 'https://wa.me/18498466161',
+		newTab: true,
+	},
+	{
+		icon: 'ri-map-pin-line',
+		label: 'Ubicación',
+		value: 'General Cabral esquina Jesús de Galíndez, San Cristóbal',
+		href: 'https://maps.google.com/?q=General+Cabral+esquina+Jesús+de+Galíndez+San+Cristóbal+Dominican+Republic',
+		newTab: true,
+	},
+];
+---
+
+<section
+	id='contacto'
+	class='relative overflow-hidden bg-[linear-gradient(135deg,_var(--color-teal-700)_0%,_var(--color-teal-900)_100%)] py-20 text-white'
+>
+	<svg
+		aria-hidden='true'
+		focusable='false'
+		class='pointer-events-none absolute inset-0 h-full w-full opacity-20'
+		viewBox='0 0 1440 400'
+		preserveAspectRatio='none'
+	>
+		<path
+			d='M0,200 C360,260 720,140 1440,220 L1440,400 L0,400 Z'
+			fill='white'
+			opacity='0.25'></path>
+		<path
+			d='M0,280 C480,340 960,220 1440,300 L1440,400 L0,400 Z'
+			fill='white'
+			opacity='0.35'></path>
+	</svg>
+	<div class='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+		<div class='mx-auto mb-14 max-w-3xl text-center'>
+			<h2 class='mb-5 text-3xl font-bold sm:text-5xl/[52px]'>
+				¿Necesitas agua purificada para tu hogar o negocio?
+			</h2>
+			<p class='text-lg leading-relaxed text-white'>
+				Contáctanos y recibe un servicio rápido, confiable y cercano.
+			</p>
+		</div>
+
+		<ul class='grid gap-6 sm:grid-cols-3'>
+			{
+				CONTACT_CARDS.map((card) => (
+					<li>
+						<a
+							href={card.href}
+							target={card.newTab ? '_blank' : undefined}
+							rel={card.newTab ? 'noopener noreferrer' : undefined}
+							class='group block rounded-2xl border border-white/10 bg-teal-200 p-6 text-center transition-colors duration-300 hover:bg-white'
+						>
+							<span class='mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orange-600 text-white'>
+								<i
+									class={`${card.icon} text-2xl`}
+									aria-hidden='true'
+								/>
+							</span>
+							<span class='mb-1 block text-xl font-bold text-teal-800'>
+								{card.label}
+								{card.newTab && (
+									<span class='sr-only'> (abre en una nueva pestaña)</span>
+								)}
+							</span>
+							<span class='block text-lg text-teal-900'>{card.value}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

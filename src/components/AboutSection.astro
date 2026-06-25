@@ -1,0 +1,74 @@
+---
+import WaveDivider from './WaveDivider.astro';
+
+const STATS = [
+	{ n: '10+', l: 'Años de experiencia' },
+	{ n: '7', l: 'Días de servicio' },
+	{ n: '100%', l: 'Agua purificada' },
+];
+---
+
+<section
+	id='nosotros'
+	class='bg-white'
+>
+	<div class='mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 lg:grid-cols-2 lg:px-8 lg:pb-24'>
+		<div class='relative'>
+			<div class='overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)]'>
+				<img
+					src='/img/about-image-3.png'
+					alt='Persona disfrutando un vaso de agua purificada'
+					width='1024'
+					height='1024'
+					loading='lazy'
+					class='h-full w-full object-cover'
+				/>
+			</div>
+			<div
+				class='absolute -bottom-6 -right-4 max-w-[260px] rounded-2xl border border-blue-50 bg-white p-5 shadow-lg shadow-blue-100 sm:-right-8'
+			>
+				<div class='flex items-center gap-3'>
+					<span class='flex h-10 w-10 items-center justify-center rounded-full bg-teal-100 text-teal-700'>
+						<i
+							class='ri-shield-check-line text-xl'
+							aria-hidden='true'></i>
+					</span>
+					<p class='font-semibold text-teal-900'>Compromiso con la calidad</p>
+				</div>
+				<p class='mt-2 text-sm text-gray'>
+					Agua purificada, procesos controlados y servicio confiable.
+				</p>
+			</div>
+		</div>
+		<div>
+			<p class='inline-flex items-center gap-2 rounded-full bg-teal-100 px-4 py-1.5 text-sm font-medium text-teal-700'>
+				Nosotros
+			</p>
+			<h2 class='mt-4 text-3xl font-bold leading-tight tracking-tight text-teal-900 sm:text-4xl'>
+				Fuente de pureza para tu familia y tu negocio
+			</h2>
+			<p class='mt-5 text-base leading-relaxed text-gray'>
+				Agua Castalia SRL es una empresa de alto crecimiento y aceptación en el
+				mercado de San Cristóbal. Contamos con más de 10 años de experiencia,
+				invirtiendo en tecnología, distribución y controles de calidad para
+				ofrecer agua purificada confiable, práctica y segura.
+			</p>
+			<p class='mt-4 text-base leading-relaxed text-gray'>
+				Nuestra gama de productos pasa por estrictos controles de calidad,
+				respaldados por nuestro laboratorio interno y por reconocidos
+				laboratorios del país.
+			</p>
+			<ul class='mt-8 grid grid-cols-3 gap-4'>
+				{
+					STATS.map((s) => (
+						<li class='rounded-2xl border border-teal-200 bg-blue-50/50 px-4 py-5 text-center'>
+							<p class='text-2xl font-bold text-teal-800'>{s.n}</p>
+							<p class='mt-1 text-xs text-gray'>{s.l}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+	<WaveDivider color='#eff8f8' />
+</section>

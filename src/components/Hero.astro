@@ -1,0 +1,82 @@
+---
+import WaveDivider from './WaveDivider.astro';
+
+const TRUST_BADGES = [
+	{ icon: 'ri-drop-line', label: 'Agua purificada' },
+	{ icon: 'ri-truck-line', label: 'Delivery disponible' },
+	{ icon: 'ri-car-line', label: 'Auto Agua' },
+];
+---
+
+<section
+	id='inicio'
+	class='relative overflow-hidden bg-linear-to-t from-[#e8fafa] via-[#e8fafa]'
+>
+	<div class='pt-24 pb-0 sm:pt-28'>
+		<div class='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+			<div class='grid items-center gap-12 lg:grid-cols-2 lg:gap-8'>
+				<div class='animate-fade-up'>
+					<p
+						class='mb-6 inline-flex items-center gap-2 rounded-full bg-blue-200/60 px-4 py-1.5 text-sm font-medium text-teal-700'
+					>
+						<i
+							class='ri-drop-line text-base'
+							aria-hidden='true'></i>
+						San Cristóbal, República Dominicana
+					</p>
+					<h1
+						class='mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-teal-900 sm:text-5xl lg:text-6xl'
+					>
+						Agua purificada en la que puedes confiar
+					</h1>
+					<p class='mb-8 max-w-lg text-lg leading-relaxed text-gray-light'>
+						En Agua Castalia llevamos hidratación segura y de calidad a hogares,
+						negocios e instituciones de San Cristóbal, con servicio rápido,
+						cercano y cómodo.
+					</p>
+					<div class='mb-10 flex flex-wrap gap-4'>
+						<a
+							href='tel:8095286161'
+							class='inline-flex items-center gap-2 rounded-full bg-orange-600 px-7 py-3.5 font-semibold text-white transition-all hover:bg-orange-700 hover:shadow-lg hover:shadow-orange-600/25'
+						>
+							<i
+								class='ri-phone-line text-lg'
+								aria-hidden='true'></i>
+							Llamar ahora
+						</a>
+						<a
+							href='#servicios'
+							class='inline-flex items-center gap-2 rounded-full bg-teal-700 px-7 py-3.5 font-semibold text-white transition-all hover:bg-teal-800 hover:shadow-lg hover:shadow-teal-700/25'
+						>
+							Ver servicios
+						</a>
+					</div>
+					<ul class='flex flex-wrap gap-3'>
+						{
+							TRUST_BADGES.map((badge) => (
+								<li class='flex items-center gap-2 rounded-full border border-teal-200 bg-white/80 px-5 py-2.5 text-sm font-medium text-teal-700 backdrop-blur-sm'>
+									<i
+										class={`${badge.icon} text-base text-teal-600`}
+										aria-hidden='true'
+									/>
+									{badge.label}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div class='animate-fade-up-delay-2 pl-2'>
+					<img
+						src='/img/hero-illustration-3.png'
+						alt='Botellón y botellas de agua purificada Agua Castalia'
+						width='720'
+						height='720'
+						class='animate-float'
+					/>
+				</div>
+			</div>
+		</div>
+	</div>
+	<WaveDivider color='white' />
+</section>

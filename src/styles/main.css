@@ -7,7 +7,42 @@
 	--font-heading: var(--font-inter);
 	--font-body: var(--font-inter);
 
-	--color-brand-primary: ;
+	/* Brand — teal */
+	--color-teal-50: #f0f9f8;
+	--color-teal-100: #d9f0ee;
+	--color-teal-200: #b3e1dd;
+	--color-teal-300: #8cd1cc;
+	--color-teal-400: #6bc0b5;
+	--color-teal-500: #4ea99f;
+	--color-teal-600: #3d8a82;
+	--color-teal-700: #2f6b65;
+	--color-teal-800: #214c48;
+	--color-teal-900: #132d2b;
+
+	/* Brand — blue tints */
+	--color-blue-25: #f5fcfc;
+	--color-blue-50: #e1f4f3;
+	--color-blue-100: #e8fafa;
+	--color-blue-200: #d6f0f2;
+
+	/* Brand — orange */
+	--color-orange-50: #fef6ec;
+	--color-orange-100: #fce8cc;
+	--color-orange-200: #f9d199;
+	--color-orange-300: #f5ba66;
+	--color-orange-400: #e28f34;
+	--color-orange-500: #d07c24;
+	--color-orange-600: #ad6219;
+	--color-orange-700: #8a4c13;
+	--color-orange-800: #67380d;
+	--color-orange-900: #442408;
+
+	/* Neutral text */
+	--color-gray: #445156;
+	--color-gray-light: #58666d;
+	--color-brand-primary: #2f6b65;
+
+	--shadow-card: 0 20px 45px -25px rgba(19, 45, 43, 0.35);
 }
 
 @utility container {
@@ -26,12 +61,112 @@
 	@apply bg-brand-primary text-white;
 }
 
+/* Entrance + ambient animations (ported from the React source) */
+@utility animate-fade-up {
+	animation: fadeUp 0.6s ease-out both;
+}
+@utility animate-fade-up-delay-1 {
+	animation: fadeUp 0.6s ease-out 0.1s both;
+}
+@utility animate-fade-up-delay-2 {
+	animation: fadeUp 0.6s ease-out 0.2s both;
+}
+@utility animate-fade-up-delay-3 {
+	animation: fadeUp 0.6s ease-out 0.3s both;
+}
+@utility animate-fade-up-delay-4 {
+	animation: fadeUp 0.6s ease-out 0.4s both;
+}
+@utility animate-float {
+	animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-8px);
+	}
+}
+
 @layer base {
 	html {
 		@apply font-body antialiased;
+		scroll-behavior: smooth;
+		/* Offset anchor jumps so targets clear the fixed header (WCAG 2.4.11) */
+		scroll-padding-top: 6rem;
+	}
+
+	body {
+		color: #1a2e2c;
+		overflow-x: hidden;
 	}
 
 	[x-cloak] {
 		@apply hidden!;
 	}
+
+	/* Visible, consistent keyboard focus (WCAG 2.4.7 / 2.4.13) */
+	:focus-visible {
+		outline: 3px solid var(--color-teal-700);
+		outline-offset: 2px;
+		border-radius: 4px;
+	}
+
+	/* Respect users who reduce motion (WCAG 2.3.3) */
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.001ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.001ms !important;
+		}
+	}
+}
+
+/* Screen-reader-only helper + skip link */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.skip-link:focus {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 100;
+	width: auto;
+	height: auto;
+	margin: 0;
+	clip: auto;
+	white-space: normal;
+	padding: 0.75rem 1.25rem;
+	background: #fff;
+	color: var(--color-teal-900);
+	border: 2px solid var(--color-teal-700);
+	border-radius: 0.75rem;
+	font-weight: 600;
 }
